@@ -1,4 +1,86 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro Timer</title>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; margin: 0; padding-top: 15vh; background: #fafafa; color: #222; }
+  #time { font-size: 5rem; font-variant-numeric: tabular-nums; }
+  #mode { font-size: 1.2rem; color: #666; margin-bottom: 8px; }
+  button { font-size: 1.1rem; margin: 6px; padding: 10px 18px; border: 0; border-radius: 8px; background: #d9534f; color: #fff; cursor: pointer; }
+  button.secondary { background: #6c757d; }
+</style>
+</head>
+<body>
+<h1>Pomodoro Timer</h1>
+<div id="mode">Focus</div>
+<div id="time">25:00</div>
+<button id="toggle">Start</button>
+<button id="reset" class="secondary">Reset</button>
+<button id="switch" class="secondary">Switch to break</button>
+<script>
+const MODES = {
+  focus: { label: "Focus", seconds: 25 * 60 },
+  break: { label: "Break", seconds: 5 * 60 }
+};
+let mode = "focus";
+let left = MODES[mode].seconds;
+let timer = null;
+
+const timeEl = document.getElementById("time");
+const modeEl = document.getElementById("mode");
+const toggleBtn = document.getElementById("toggle");
+const switchBtn = document.getElementById("switch");
+
+function render() {
+  const m = String(Math.floor(left / 60)).padStart(2, "0");
+  const s = String(left % 60).padStart(2, "0");
+  timeEl.textContent = m + ":" + s;
+  modeEl.textContent = MODES[mode].label;
+  switchBtn.textContent = mode === "focus" ? "Switch to break" : "Switch to focus";
+  document.title = m + ":" + s + " - Pomodoro Timer";
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  toggleBtn.textContent = left === MODES[mode].seconds ? "Start" : "Resume";
+}
+
+function setMode(next) {
+  stop();
+  mode = next;
+  left = MODES[mode].seconds;
+  toggleBtn.textContent = "Start";
+  render();
+}
+
+function tick() {
+  left--;
+  render();
+  if (left <= 0) {
+    stop();
+    alert(MODES[mode].label + " session finished!");
+    setMode(mode === "focus" ? "break" : "focus");
+  }
+}
+
+toggleBtn.addEventListener("click", () => {
+  if (timer) {
+    stop();
+  } else {
+    timer = setInterval(tick, 1000);
+    toggleBtn.textContent = "Pause";
+  }
+});
+document.getElementById("reset").addEventListener("click", () => setMode(mode));
+switchBtn.addEventListener("click", () => setMode(mode === "focus" ? "break" : "focus"));
+render();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
