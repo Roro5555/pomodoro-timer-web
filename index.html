@@ -80,37 +80,3 @@ render();
 </script>
 </body>
 </html>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>Pomodoro Timer</title>
-<style>
-body { font-family: sans-serif; text-align: center; margin-top: 20vh; }
-#t { font-size: 5rem; }
-button { font-size: 1.2rem; margin: 4px; padding: 8px 16px; }
-</style>
-</head>
-<body>
-<h1>Pomodoro Timer</h1>
-<div id="t">25:00</div>
-<button onclick="start()">Start</button>
-<button onclick="reset()">Reset</button>
-<script>
-let left = 1500, timer = null;
-function show() {
-  const m = String(Math.floor(left / 60)).padStart(2, "0");
-  const s = String(left % 60).padStart(2, "0");
-  document.getElementById("t").textContent = m + ":" + s;
-}
-function start() {
-  if (timer) return;
-  timer = setInterval(() => {
-    left--; show();
-    if (left <= 0) { clearInterval(timer); timer = null; alert("Time is up!"); }
-  }, 1000);
-}
-function reset() { clearInterval(timer); timer = null; left = 1500; show(); }
-</script>
-</body>
-</html>
