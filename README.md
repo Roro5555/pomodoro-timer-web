@@ -18,16 +18,3 @@ To host it for free, enable GitHub Pages in the repo settings (Settings, Pages, 
 ## License
 
 MIT, see [LICENSE](LICENSE).
-# Pomodoro Timer (Web)
-
-A simple 25-minute Pomodoro timer built with plain HTML, CSS and JavaScript.
-
-## Usage
-
-```
-Open `index.html` in your browser and press Start.
-```
-
-## License
-
-Free to use and modify.
